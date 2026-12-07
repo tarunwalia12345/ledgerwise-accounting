@@ -1,0 +1,4 @@
+"use client";import * as A from "@radix-ui/react-accordion";import {ChevronDown} from "lucide-react";import * as React from "react";
+export const Accordion=A.Root;export const AccordionItem=A.Item;
+export function AccordionTrigger({children,...props}:React.ComponentPropsWithoutRef<typeof A.Trigger>){return <A.Header><A.Trigger {...props} className="flex w-full items-center justify-between gap-4 border-b py-5 text-left font-bold [&[data-state=open]>svg]:rotate-180">{children}<ChevronDown className="shrink-0 transition-transform" size={18}/></A.Trigger></A.Header>}
+export function AccordionContent({children,...props}:React.ComponentPropsWithoutRef<typeof A.Content>){return <A.Content {...props} className="py-4 leading-relaxed text-slate-600">{children}</A.Content>}

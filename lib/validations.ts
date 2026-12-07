@@ -1,0 +1,3 @@
+import {z} from "zod";import {provinces,businessTypes,revenueRanges,callTimes} from "./constants";
+export const bookingSchema=z.object({name:z.string().trim().min(2,"Enter your name").max(100),email:z.string().trim().email("Enter a valid email").max(254),province:z.enum(provinces),businessType:z.enum(businessTypes),revenue:z.enum(revenueRanges),callTime:z.enum(callTimes),message:z.string().trim().max(2000),website:z.string().max(0).optional(),consent:z.boolean().refine(v=>v,"Please consent to contact")});
+export type BookingInput=z.infer<typeof bookingSchema>;

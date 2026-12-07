@@ -1,0 +1,1 @@
+import {clsx,type ClassValue} from "clsx";import {twMerge} from "tailwind-merge";export function cn(...v:ClassValue[]){return twMerge(clsx(v))}export const cad=(n:number)=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(n);
